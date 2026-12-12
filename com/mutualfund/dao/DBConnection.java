@@ -8,9 +8,15 @@ import java.sql.SQLException;
  * Singleton class to manage database connections
  */
 public class DBConnection {
-    private static final String URL = "jdbc:mysql://localhost:3306/mutual_fund_db";
-    private static final String USER = "root";
-    private static final String PASSWORD = "Prabhav0000_"; // Change as per your MySQL setup
+    // Configure via environment variables (see README). Never hardcode credentials.
+    private static final String URL = envOr("MF_DB_URL", "jdbc:mysql://localhost:3306/mutual_fund_db");
+    private static final String USER = envOr("MF_DB_USER", "root");
+    private static final String PASSWORD = envOr("MF_DB_PASSWORD", "");
+
+    private static String envOr(String key, String fallback) {
+        String value = System.getenv(key);
+        return (value == null || value.isEmpty()) ? fallback : value;
+    }
 
     private static DBConnection instance;
     private Connection connection;
