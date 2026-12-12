@@ -20,6 +20,11 @@ CREATE TABLE IF NOT EXISTS users (
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL,
     phone VARCHAR(15),
+    password_hash VARCHAR(255),
+    password_salt VARCHAR(100),
+    role VARCHAR(20) DEFAULT 'USER',
+    is_active BOOLEAN DEFAULT TRUE,
+    last_login TIMESTAMP NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -64,7 +69,7 @@ CREATE TABLE IF NOT EXISTS transactions (
     transaction_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     fund_id INT NOT NULL,
-    transaction_type ENUM('BUY', 'SELL', 'SWITCH') NOT NULL,
+    transaction_type ENUM('BUY', 'SELL', 'SWITCH', 'SIP') NOT NULL,
     units DECIMAL(10, 2) NOT NULL,
     nav DECIMAL(10, 2) NOT NULL,
     transaction_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
