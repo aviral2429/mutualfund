@@ -148,8 +148,10 @@ public class Investment {
     }
 
     // Calculate returns percentage
-    public void calculateReturns(double currentNav) {
-        this.returns = ((currentNav - purchaseNav) / purchaseNav) * 100;
+    public double calculateReturns(double currentNav) {
+        calculateCurrentValue(currentNav);
+        this.returns = purchaseNav == 0 ? 0 : ((currentNav - purchaseNav) / purchaseNav) * 100;
+        return this.returns;
     }
 
     @Override
