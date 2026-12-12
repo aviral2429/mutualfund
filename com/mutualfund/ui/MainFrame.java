@@ -132,7 +132,6 @@ public class MainFrame extends JFrame {
             if (currentUser != null) {
                 portfolioPanel.selectUser(currentUser.getUserId());
             }
-        }
     });
 
         addInvestmentItem.addActionListener(e -> {
